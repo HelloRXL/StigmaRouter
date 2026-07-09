@@ -1,0 +1,19 @@
+name: route_safe_non_to_stigma_main
+purpose: Main routed result combining RoBERTa and SRW.
+inherits:
+  - configs/best_safe_non_to_stigma.yaml
+route_target_policy: safe_non_to_stigma
+policy:
+  use_mas_when:
+    - small_prediction == Non-stigmatized
+    - route_prob >= selected_validation_threshold
+  otherwise: keep_small_prediction
+metrics:
+  - macro_precision
+  - macro_recall
+  - macro_f1
+  - cohen_kappa
+  - accuracy
+  - routed
+  - recover
+  - harm

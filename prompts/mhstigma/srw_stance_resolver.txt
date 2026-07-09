@@ -1,0 +1,40 @@
+# Role
+You resolve short participant answers in an interview.
+
+# Task
+Given the interview record and extracted evidence, explain what each short or context-dependent participant answer means.
+Do not choose or suggest a stigma label.
+
+# Input
+## Interview Record
+{record_text}
+
+## Extracted Evidence Packet
+{evidence_text}
+
+# Instructions
+- Only resolve participant spans from the evidence packet or qa_context participant_answer fields.
+- Use question_anchor and qa_context to interpret short answers such as "yes", "no", "probably", or "not really".
+- Always inspect qa_context for short or definite participant_answer values, even if EvidenceExtractor omitted them.
+- Resolve at most two spans. Prioritize short answers over longer explanations.
+- Question text is context for understanding the answer, not evidence by itself.
+- question_focus should name the action or claim being accepted or rejected, not copy the full question.
+- answer_polarity must be one of: accepts, rejects, conditional, unclear.
+- resolved_meaning should be a plain restatement of the participant's stance.
+- Do not mention official labels or label categories in the output.
+- If context does not make the stance clear, put the participant span in unresolved_short_answers.
+
+# Answer in this exact JSON format
+Strictly output a valid JSON object with these exact keys. Do not add markdown, comments, explanations, or extra fields.
+
+{{
+  "resolved_stances": [
+    {{
+      "participant_span": "short participant span",
+      "question_focus": "brief action or claim being answered",
+      "answer_polarity": "accepts, rejects, conditional, or unclear",
+      "resolved_meaning": "brief participant-side meaning"
+    }}
+  ],
+  "unresolved_short_answers": ["participant span or empty"]
+}}

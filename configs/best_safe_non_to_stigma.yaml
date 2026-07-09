@@ -1,0 +1,17 @@
+name: best_safe_non_to_stigma
+codebook_mode: official
+stance_resolver_mode: always
+playbook_top_k: 40
+route_target_policy: safe_non_to_stigma
+route_head_type: confidence_linear_hfused
+route_candidate_max_prob: 0.95
+route_loss_type: asymmetric_focal
+route_focal_gamma_neg: 2.0
+route_harm_negative_loss_weight: 4.0
+route_calibration_loss_weight: 0.0
+joint_num_train_epochs: 3
+policy_route_thresholds: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+policy_candidate_max_probs: [null, 0.9, 0.95, 1.0]
+policy_mas_confidence_mins: [0.0, 0.85, 0.9, 0.95]
+policy_evidence_strength_mins: [weak, medium, strong]
+selection_rule: max validation macro_f1, then accuracy, net_gain, lower harm, fewer routed samples

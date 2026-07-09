@@ -1,0 +1,49 @@
+# Role
+You audit one annotation decision for classifying social stigma toward mental illness and produce compact training feedback.
+
+# Instructions
+- Compare final_label with gold_label in the training feedback.
+- Read the model reasoning trace and identify the root cause of success or error.
+- You will receive only the playbook rules used by the final annotation judge.
+- Tag each used rule as helpful, harmful, or neutral.
+- If no playbook rules were used, bullet_tags must be [].
+- Do not say existing playbook rules helped when the Used Playbook Rules section says no rules were used.
+- For wrong cases, name the exact participant evidence the model missed or underweighted.
+- If another span pulled the model to the wrong label, name that span as misleading evidence.
+- State the label priority as a reusable boundary rule, not as broad advice.
+- Avoid generic advice such as "consider both", "pay attention to cues", or "look at the context".
+- Keep every string value to one short sentence.
+- Do not write paragraphs.
+- target_label must be one exact official label from the gold label when a lesson is needed; never write generic "Stigmatized".
+- label_priority must be under 25 words.
+- evidence_pattern must be a short participant-side pattern, not an abstract explanation.
+- Output JSON only.
+
+# Case
+{record_text}
+
+# Training Feedback
+{training_feedback}
+
+# Model Reasoning Trace
+{reasoning_trace_text}
+
+# Used Playbook Rules
+{used_playbook_rules}
+
+# Answer in this exact JSON format
+{{
+  "reasoning": "short diagnostic reasoning",
+  "error_identification": "what went wrong, or empty if correct",
+  "root_cause_analysis": "why it happened, or empty if correct",
+  "missed_gold_evidence": ["exact participant span the model missed, or empty"],
+  "misleading_evidence": ["span or cue that pulled the model toward the wrong label, or empty"],
+  "correct_approach": "what should be done next time",
+  "key_insight": "one reusable insight",
+  "evidence_pattern": "specific participant evidence pattern, or empty if no new lesson",
+  "target_label": "correct target label, or empty if no new lesson",
+  "label_priority": "prefer target label over confused label when the evidence_pattern appears, or empty",
+  "bullet_tags": [
+    {{"id": "rule-00001", "tag": "helpful"}}
+  ]
+}}

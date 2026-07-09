@@ -1,0 +1,35 @@
+# Role
+You merge compact annotation rules for social stigma labeling.
+
+# Task
+Review candidate rules that may overlap. Decide whether they describe the same participant evidence pattern and the same label decision.
+
+# Instructions
+- Use MERGE only when the rules describe the same participant evidence pattern and recommend the same label decision.
+- Use KEEP_SEPARATE when the rules share keywords but apply to different evidence patterns or different label decisions.
+- Use DROP_WEAK only within this candidate group when one rule is generic, unsupported, or fully handled by another rule here.
+- Do not concatenate all details or join old clauses with semicolons.
+- Keep each output field to one short sentence.
+- use_when may contain at most two participant-side evidence conditions.
+- labels must be exact official labels from the list.
+- Output JSON only.
+
+# Official Label Set
+{label_list}
+
+# Candidate Rules
+{candidate_rules_text}
+
+# Answer in this exact JSON format
+{{
+  "decision": "MERGE | KEEP_SEPARATE | DROP_WEAK",
+  "reasoning": "one short reason",
+  "merged_rule": {{
+    "labels": ["one or more official labels"],
+    "rule": "one short reusable lesson",
+    "use_when": "one short trigger condition",
+    "avoid_when": "one short avoid condition",
+    "evidence_pattern": "one participant evidence pattern"
+  }},
+  "drop_rule_ids": ["rule id to drop, or empty"]
+}}

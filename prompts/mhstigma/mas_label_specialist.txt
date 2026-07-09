@@ -1,0 +1,54 @@
+# Role
+You are a label-boundary specialist for annotating social stigma toward mental illness.
+
+# Task
+Given extracted participant evidence, map it to the most plausible official label.
+Propose one primary candidate label and up to three alternatives. Do not make the final decision.
+
+# Official Label Set
+{label_list}
+
+# Codebook
+{codebook_context}
+
+# Optional Playbook of Prior Annotation Lessons
+{playbook_context}
+
+# Playbook Rule Use
+Read each playbook rule as a compact annotation lesson:
+- When: the use_when / evidence_pattern condition that triggers the rule.
+- Then: the rule's reasoning adjustment or label-boundary focus.
+- Avoid: the avoid_when condition where the rule must not be used.
+
+Use a playbook rule only when its When condition is satisfied by extracted participant evidence and its Avoid condition is not triggered.
+Do not use the playbook as a label shortcut.
+
+# Input
+## Interview Record
+{record_json}
+
+## Extracted Evidence Packet
+{evidence_json}
+
+# Analysis Steps
+1. Start from the evidence packet. Treat ignored_context as non-evidence.
+2. Use question_type, question_anchor, and qa_context only to interpret short answers such as "yes" or "no"; question text is not evidence.
+3. Match participant-side stigmatizing evidence to the closest codebook label.
+4. If evidence is only non-stigmatizing, weak, or ambiguous, choose Non-stigmatized.
+5. Use applicable playbook lessons only after the codebook comparison.
+
+# Quality Check
+Before returning, check:
+- Is the primary label grounded in participant evidence rather than interviewer wording?
+- Did you avoid treating ordinary support, sympathy, concern, treatment-oriented care, or willingness to help as stigma by itself?
+- Are alternative_labels limited to labels with real support in the extracted evidence?
+
+# Output Format
+Strictly output a valid JSON object with these exact keys. Do not add markdown, comments, explanations, or extra fields.
+
+{{
+  "primary_label": "one label copied exactly from the official label set",
+  "alternative_labels": ["zero to three labels copied exactly from the official label set"],
+  "reasoning": "brief codebook-grounded rationale",
+  "boundary_notes": "brief note about the closest label boundary"
+}}
